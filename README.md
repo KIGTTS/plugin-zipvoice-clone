@@ -30,9 +30,9 @@ PowerShell 7、JDK17、Android SDK36、NDK 26.1.10909125、CMake 3.22.1、Gradle
 .\gradlew.bat -g .gradle-home :clone-core:test :zipvoice:assembleDebug
 cmake --build qualcomm/build/sherpa-native --target sherpa-onnx-jni
 python tools/prepare_models.py zipvoice  # 构建机首次准备固定模型；手机用户无需执行
-python tools/package_plugins.py --module zipvoice
+python tools/package_plugins.py --module zipvoice --signing-key <发布者密钥文件>
 ```
 
-输出 `dist/engine.zipvoice-clone-0.3.6.kigplugin` 和签名检查 `dist/package-verification.json`。需要支持 API35 的 KIGTTS 主程序。CPU 线程和两项合成质量都是 1–8 的整数滑条，每档对应相同数量的推理步数。缓存合成质量用于后台预合成；普通实时朗读用实时合成质量。默认实时 2 档／缓存 4 档，升级保留已有设置；只改一项质量不会改另一项。没有模型导入入口，已导入的不同模型仍保留并继续使用；如果旧模型与内置版本相同，引擎直接读取包内资产，不会删除旧文件。
+输出 `dist/engine.zipvoice-clone-1.0.0.kigplugin` 和签名检查 `dist/package-verification.json`。正式版使用 KIGTTS 插件 API 1。CPU 线程和两项合成质量都是 1–8 的整数滑条，每档对应相同数量的推理步数。缓存合成质量用于后台预合成，普通实时朗读用实时合成质量。默认实时 2 档／缓存 4 档，升级保留已有设置。已导入的旧模型仍保留；如与内置版本相同，引擎直接读取随包资产。
 
 自有代码 MIT；sherpa-onnx 和 ORT 的许可证随包提供。ZipVoice 预训练模型适用 CC-BY-NC，插件许可证不授予模型商业使用权。此仓库仅发布已打包的 CPU 实现。

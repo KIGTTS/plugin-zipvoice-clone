@@ -182,6 +182,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--android-sdk", type=Path, default=Path(os.environ.get("ANDROID_HOME", "C:/Users/LHT02/AppData/Local/Android/Sdk")))
     parser.add_argument("--java", type=Path, default=Path(shutil.which("java")))
+    parser.add_argument("--signing-key", type=Path, help="Path to an existing publisher PKCS#8 DER key")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--module", choices=["zipvoice"])
     parser.add_argument("--qualcomm", action="store_true")
@@ -194,7 +195,11 @@ def main():
         if args.module not in (None, "zipvoice"):
             parser.error("--segment-probe only targets ZipVoice")
         args.module, args.qualcomm = "zipvoice", True
-    secret = ROOT / ".signing/development-private.der"
+    if not args.segment_probe and not args.signing_key:
+        parser.error("--signing-key is required for a distributable package")
+    secret = args.signing_key or ROOT / ".signing/development-private.der"
+    if args.signing_key and not secret.is_file():
+        parser.error("The specified publisher signing key does not exist")
     if secret.exists():
         key = serialization.load_der_private_key(secret.read_bytes(), password=None)
     else:
