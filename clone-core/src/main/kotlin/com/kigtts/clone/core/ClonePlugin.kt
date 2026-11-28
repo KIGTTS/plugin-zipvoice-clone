@@ -25,7 +25,7 @@ interface CloneRuntime : AutoCloseable {
 abstract class ClonePlugin(private val kind: CloneKind) : KigPlugin {
     override val descriptor = PluginDescriptor("engine.${kind.key}-clone",
         if (kind == CloneKind.ZIPVOICE) "语音克隆引擎" else "${kind.title} 离线克隆",
-        "离线合成与语音包管理", version = if (kind == CloneKind.ZIPVOICE) "0.3.7" else "0.1.4", license = "MIT")
+        "离线合成与语音包管理", version = if (kind == CloneKind.ZIPVOICE) "1.0.0" else "0.1.4", license = "MIT")
     override val localization = PluginLocalization("zh-CN", listOf("zh-CN", "en", "ko", "ja"))
     private var strings = PluginStrings(emptyMap())
     private fun copyFor(locale: String) = CloneCopy(strings, locale)
