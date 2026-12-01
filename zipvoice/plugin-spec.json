@@ -20,5 +20,23 @@
   },
   "icon": {
     "symbol": "record_voice_over"
+  },
+  "permissionPurposeLocalizations": {
+    "en": {
+      "tts": "Synthesize read-aloud audio offline on your phone using the built-in model and a reference voice.",
+      "voice-packs": "Import, select, manage, export, and share your voice packs."
+    },
+    "ja": {
+      "tts": "内蔵モデルと参照音声を使い、スマートフォンで読み上げ音声をオフライン合成します。",
+      "voice-packs": "自分の音声パックをインポート、選択、管理、エクスポート、共有します。"
+    },
+    "ko": {
+      "tts": "내장 모델과 참조 음성을 사용해 휴대전화에서 오프라인으로 읽어 주기 오디오를 합성합니다.",
+      "voice-packs": "내 음성 팩을 가져오거나 선택하고 관리하며, 내보내거나 공유합니다."
+    },
+    "zh-TW": {
+      "tts": "使用內建模型與參考聲音，在手機上離線合成朗讀音訊。",
+      "voice-packs": "匯入、選擇、管理、匯出和分享你的語音套件。"
+    }
   }
 }
